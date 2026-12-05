@@ -18,9 +18,6 @@
     <link rel="icon" href="img/favicon.ico"/>
     <link rel="canonical" href="https://guillaume-fradet.com" />
 
-    <!-- Bootstrap core CSS (grid, collapse & modals) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
-
     <!-- Fonts & icons -->
     <script src="https://kit.fontawesome.com/99b283bb10.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,19 +51,10 @@
   <body id="page-top">
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg" id="mainNav">
+    <nav id="mainNav">
       <div class="wrap">
         <a class="navbar-brand" href="#page-top">Guillaume Fradet</a>
-        <div class="nav-actions d-lg-none">
-          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
-          </button>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fa fa-bars"></i>
-          </button>
-        </div>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav ml-auto">
+        <ul class="nav-links" id="navLinks">
             <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
             <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
             <li class="nav-item"><a class="nav-link" href="#formation">Education</a></li>
@@ -74,9 +62,13 @@
             <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#interest">Interests</a></li>
             <li class="nav-item"><a class="nav-link" href="posts/index.html">Posts</a></li>
-          </ul>
-          <button class="theme-toggle d-none d-lg-inline-flex" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
             <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="nav-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa fa-bars"></i>
           </button>
         </div>
       </div>
@@ -517,7 +509,7 @@
               <p class="project-meta">2016 - 2017 · Robotics</p>
               <h3>French Cup of Robotics</h3>
               <p>Two editions of the French Robotics Cup with DaVinciBot, the robotics association of the Pôle Universitaire Léonard de Vinci.</p>
-              <div class="project-links"><a href="#portfolioModalCDR" data-toggle="modal">More</a></div>
+              <div class="project-links"><a href="#portfolioModalCDR" data-dialog>More</a></div>
             </div>
           </article>
         </div>
@@ -554,8 +546,8 @@
             </p>
             <p>
               I dedicated 2024 to traveling around the world. Key destinations included South America
-              (from Lima to Ushuaia without flying), French Polynesia, New Zealand, Japan, and Southeast Asia (<a href="#travel" data-toggle="modal">see more here</a>).
-              Previous adventures include a <a href="#moto" data-toggle="modal">1-month motorcycle tour of France</a> and a <a href="https://youtu.be/rYS1Z765_yI" target="_blank">16-day trek in the Everest region</a>.
+              (from Lima to Ushuaia without flying), French Polynesia, New Zealand, Japan, and Southeast Asia (<a href="#travel" data-dialog>see more here</a>).
+              Previous adventures include a <a href="#moto" data-dialog>1-month motorcycle tour of France</a> and a <a href="https://youtu.be/rYS1Z765_yI" target="_blank">16-day trek in the Everest region</a>.
             </p>
           </div>
           <div>
@@ -590,57 +582,41 @@
     </footer>
 
     <!-- Modals -->
-    <div class="portfolio-modal modal fade" id="portfolioModalCDR" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
-          <div class="modal-body">
-            <h2>French Cup of Robotics</h2>
-            <iframe width="100%" height="350" src="https://www.youtube.com/embed/74DBdf18XPU" allowfullscreen loading="lazy"></iframe>
-            <p><br>I participated in two French Cup of Robotics (2016 and 2017) with the association
-              <a href="http://davincibot.org" target="_blank">DaVinciBot</a> of Leonard de Vinci University.
-              In 2017, our goal was to finish in the top 50. The mission was a success because we finished 44th out of
-              196 teams registered!</p>
-            <ul class="item-details">
-              <li><a href="http://davincibot.org/cdr/" target="_blank">More information on DaVinciBot website</a></li>
-              <li><a href="https://www.esilv.fr/coupe-de-france-de-robotique-2017-davinci-bot-top-50/" target="_blank">ESILV article</a></li>
-            </ul>
-          </div>
-        </div>
+    <dialog class="portfolio-modal" id="portfolioModalCDR" tabindex="-1">
+      <button class="close-modal" type="button" data-close aria-label="Close"><i class="fa fa-times"></i></button>
+      <div class="modal-body">
+        <h2>French Cup of Robotics</h2>
+        <iframe class="video" src="https://www.youtube.com/embed/74DBdf18XPU" title="French Cup of Robotics video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        <p><br>I participated in two French Cup of Robotics (2016 and 2017) with the association
+          <a href="http://davincibot.org" target="_blank">DaVinciBot</a> of Leonard de Vinci University.
+          In 2017, our goal was to finish in the top 50. The mission was a success because we finished 44th out of
+          196 teams registered!</p>
+        <ul class="item-details">
+          <li><a href="http://davincibot.org/cdr/" target="_blank">More information on DaVinciBot website</a></li>
+          <li><a href="https://www.esilv.fr/coupe-de-france-de-robotique-2017-davinci-bot-top-50/" target="_blank">ESILV article</a></li>
+        </ul>
       </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="travel" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
-          <div class="modal-body">
-            <h2>Around the world 2024</h2>
-            <h3>The itinerary</h3>
-            <img class="img-fluid" src="img/interest/TDM.png" alt="world map of the itinerary" loading="lazy">
-            <h3>A short edit</h3>
-            <iframe width="100%" height="350" src="https://www.youtube.com/embed/MdLfFWyFZuU" allowfullscreen loading="lazy"></iframe>
-            <h3>All the places I visited in my life</h3>
-            <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1WXytvJTZK8Pm1eJRj-oz6tW88yg&ll=3.090317164409747%2C57.1709892729757&z=1" width="100%" height="480" loading="lazy"></iframe>
-          </div>
-        </div>
+    </dialog>
+    <dialog class="portfolio-modal" id="travel" tabindex="-1">
+      <button class="close-modal" type="button" data-close aria-label="Close"><i class="fa fa-times"></i></button>
+      <div class="modal-body">
+        <h2>Around the world 2024</h2>
+        <h3>The itinerary</h3>
+        <img src="img/interest/TDM.png" alt="world map of the itinerary" loading="lazy">
+        <h3>A short edit</h3>
+        <iframe class="video" src="https://www.youtube.com/embed/MdLfFWyFZuU" title="Around the world 2024 video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        <h3>All the places I visited in my life</h3>
+        <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1WXytvJTZK8Pm1eJRj-oz6tW88yg&ll=3.090317164409747%2C57.1709892729757&z=1" width="100%" height="480" loading="lazy"></iframe>
       </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="moto" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
-          <div class="modal-body">
-            <h2>Motorcycle tour of France</h2>
-            <p>In autumn 2019, I rode solo around France for 33 days, traveling 6,200 km of country roads.</p>
-            <iframe src="https://www.google.com/maps/d/embed?mid=1a47CuZoGDy1oXQ2Pj1tT1-wiZBTuncKj&ll=46.57140512479116%2C2.018573953972009&z=6" width="100%" height="600" loading="lazy"></iframe>
-          </div>
-        </div>
+    </dialog>
+    <dialog class="portfolio-modal" id="moto" tabindex="-1">
+      <button class="close-modal" type="button" data-close aria-label="Close"><i class="fa fa-times"></i></button>
+      <div class="modal-body">
+        <h2>Motorcycle tour of France</h2>
+        <p>In autumn 2019, I rode solo around France for 33 days, traveling 6,200 km of country roads.</p>
+        <iframe src="https://www.google.com/maps/d/embed?mid=1a47CuZoGDy1oXQ2Pj1tT1-wiZBTuncKj&ll=46.57140512479116%2C2.018573953972009&z=6" width="100%" height="600" loading="lazy"></iframe>
       </div>
-    </div>
-
-    <!-- jQuery & Bootstrap (collapse, scrollspy, modals) -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous"></script>
+    </dialog>
 
     <!-- Custom scripts -->
     <script src="js/site.js"></script>
