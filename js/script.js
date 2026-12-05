@@ -26,6 +26,27 @@
     offset: 54
   });
 
+  // Append a LinkedIn-style duration ("1 year 6 months") to experience dates.
+  // Months are counted inclusively; a missing data-end means "until today".
+  function formatDuration(months) {
+    var years = Math.floor(months / 12);
+    var rest = months % 12;
+    var parts = [];
+    if (years) parts.push(years + (years > 1 ? ' years' : ' year'));
+    if (rest) parts.push(rest + (rest > 1 ? ' months' : ' month'));
+    return parts.join(' ');
+  }
+  $('#experience h5[data-start]').each(function() {
+    var start = this.getAttribute('data-start').split('-').map(Number);
+    var endAttr = this.getAttribute('data-end');
+    var now = new Date();
+    var end = endAttr ? endAttr.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+    var months = (end[0] - start[0]) * 12 + (end[1] - start[1]) + 1;
+    if (months > 0) {
+      $('<span class="duration"></span>').text(' · ' + formatDuration(months)).appendTo(this);
+    }
+  });
+
   // Collapse the navbar when page is scrolled
   $(window).scroll(function() {
     if ($("#mainNav").offset().top > 100) {

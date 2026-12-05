@@ -685,6 +685,46 @@ footer {
     margin-bottom: 0px; }
   .timeline .timeline-body {
     margin-top: 1em;}
+
+  .timeline .company-intro {
+    margin: 0.75em 0 0; }
+
+  /* Several roles at the same company (LinkedIn-style) */
+  .timeline .role-group {
+    list-style: none;
+    margin: 1em 0 0;
+    padding: 0; }
+  .timeline .role-group .role {
+    position: relative;
+    padding: 0 0 1em 1.5em; }
+  .timeline .role-group .role:last-child {
+    padding-bottom: 0; }
+  .timeline .role-group .role::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #c8ced3; }
+  .timeline .role-group .role:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: calc(0.4em + 12px);
+    bottom: 0.25em;
+    width: 2px;
+    background-color: #e9ecef; }
+  .timeline .role-group .role > h4 {
+    margin: 0; }
+  .timeline .role-group .role > .timeline-body {
+    margin-top: 0.5em; }
+  .timeline .role-group .role ul.text {
+    list-style-type: circle; }
+  .timeline .role-group .role ul.text ul.text {
+    list-style-type: square;
+    padding-left: 1.25em; }
   .timeline .timeline-body > ul,
   .timeline .timeline-body > p {
     margin-bottom: 0px; }
