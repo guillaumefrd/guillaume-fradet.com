@@ -7,10 +7,12 @@
   });
 
   // Highlight the current section in the navbar
-  $('body').scrollspy({
-    target: '#mainNav',
-    offset: 80
-  });
+  if ($('#experience').length) {
+    $('body').scrollspy({
+      target: '#mainNav',
+      offset: 80
+    });
+  }
 
   // Append a LinkedIn-style duration ("1 year 6 months") to experience dates.
   // Months are counted inclusively; a missing data-end means "until today".
@@ -46,14 +48,24 @@
   });
 
   // Light / dark theme toggle (light by default, choice remembered)
-  $('.theme-toggle').click(function() {
+  // Pages with code blocks load a light and a dark highlight.js theme
+  // (link[data-hljs-theme]); only the one matching the current theme is enabled.
+  function applyTheme(dark) {
     var root = document.documentElement;
-    var dark = root.getAttribute('data-theme') !== 'dark';
     if (dark) {
       root.setAttribute('data-theme', 'dark');
     } else {
       root.removeAttribute('data-theme');
     }
+    $('link[data-hljs-theme]').each(function() {
+      this.disabled = this.getAttribute('data-hljs-theme') !== (dark ? 'dark' : 'light');
+    });
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+
+  $('.theme-toggle').click(function() {
+    var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+    applyTheme(dark);
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
 
