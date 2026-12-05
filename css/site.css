@@ -41,6 +41,9 @@ button { font: inherit; }
 button:not(:disabled) { cursor: pointer; }
 [hidden] { display: none !important; }
 
+/* Inline SVG icons (same box as Font Awesome's fixed-width icons) */
+.icon { display: inline-block; width: 1.25em; height: 1em; vertical-align: -0.125em; fill: currentColor; overflow: visible; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -106,9 +109,9 @@ a:hover, a:focus { color: var(--text); text-decoration: underline; text-decorati
 .theme-toggle:hover, .theme-toggle:focus-visible,
 .nav-toggle:hover, .nav-toggle:focus-visible { color: var(--text); background: var(--bg-soft); }
 .theme-toggle:focus, .nav-toggle:focus { outline: none; }
-.theme-toggle .fa-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
-:root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .nav-toggle { display: none; color: var(--text); font-size: 1.1rem; margin-right: -8px; }
 @media (max-width: 991px) {
   .nav-toggle { display: inline-flex; }
@@ -134,6 +137,7 @@ a:hover, a:focus { color: var(--text); text-decoration: underline; text-decorati
   color: var(--bg); background: var(--text);
   border-radius: 8px;
 }
+.btn-cv .icon { width: 1em; }
 .btn-cv:hover, .btn-cv:focus { color: var(--bg); text-decoration: none; opacity: 0.85; }
 
 .icon-link {
