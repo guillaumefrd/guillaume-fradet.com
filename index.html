@@ -18,18 +18,26 @@
     <link rel="icon" href="img/favicon.ico"/>
     <link rel="canonical" href="https://guillaume-fradet.com" />
 
-    <!-- Bootstrap core CSS -->
+    <!-- Bootstrap core CSS (grid, collapse & modals) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
 
-    <!-- Custom fonts for this template -->
+    <!-- Fonts & icons -->
     <script src="https://kit.fontawesome.com/99b283bb10.js" crossorigin="anonymous"></script>
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Comfortaa|Dosis" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom styles for this template -->
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/cards.css" rel="stylesheet">
+    <!-- Custom styles -->
+    <link href="css/home.css" rel="stylesheet">
+
+    <!-- Apply the saved theme before the first paint (light by default) -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JC4E2MEHJP"></script>
@@ -46,1142 +54,567 @@
   <body id="page-top">
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">Guillaume Fradet</a>
-        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-          <i class="fa fa-bars"></i>
-        </button>
+    <nav class="navbar navbar-expand-lg" id="mainNav">
+      <div class="wrap">
+        <a class="navbar-brand" href="#page-top">Guillaume Fradet</a>
+        <div class="nav-actions d-lg-none">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
         <div class="collapse navbar-collapse" id="navbarResponsive">
           <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#experience">Experience</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#formation">Education</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#portfolio">Portfolio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#interest">Interests</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#contact">Contact</a>
-            </li>
-            <li class="nav-item nav-item-posts">
-              <a class="nav-link js-scroll-trigger" href="posts/index.html">Posts</a>
-            </li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#formation">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#interest">Interests</a></li>
+            <li class="nav-item"><a class="nav-link" href="posts/index.html">Posts</a></li>
           </ul>
+          <button class="theme-toggle d-none d-lg-inline-flex" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i>
+          </button>
         </div>
       </div>
     </nav>
 
-    <!-- Header -->
-    <header class="masthead">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6">
-            <img id="profileImg" class="img-fluid" src="img/profile.jpg" alt="guillaume fradet profile picture">
-          </div>
-          <div class="col-md-6">
-            <h2>Hello!</h2>
-              <p>
-                I'm Guillaume, a French AI engineer and Head of AI at Matrix One, building AI for healthcare and life sciences.
-                <br>
-                In 2019, I graduated from ESILV Engineering School and obtained a Master 2 degree in Data Science from École Polytechnique.
-                Sensitive to the <i>#AIforGood</i> movement, I sought to apply my skills in the medical field.
-                I then embarked on a research internship where I compared various approaches to classify tumors using
-                MRI images and radiomic data. It was a good experience, but that remained too academic.
-                I wanted to join a project with the ambition to use these technologies to revolutionize current practices.
-                This is how I began my adventure at the young Parisian startup AZmed. Our goal was to assist doctors
-                (radiologists and emergency physicians) in analyzing their ever-increasing volume of medical imaging
-                while staffing levels remained stagnant. I joined a team of 6 people in a global context where no AI
-                had ever been deployed in a medical center. We were the first to do so in France, with the software
-                Rayvolve, which enables fracture detection on radiographs. For 4 years, I contributed to developing,
-                improving, and expanding the scope of analysis of the algorithms. Clinical studies showed a real gain in
-                time and precision when comparing a doctor alone to a doctor assisted by Rayvolve.
-                <br>
-                By the end of 2023, Rayvolve had grown to be used in routine clinical practice across over 500 medical centers
-                in 50 countries - a significant achievement for our small team. After this rewarding journey, I felt it
-                was the right time to pursue a long-held dream of mine: taking several months to travel and gain new perspectives.
-                <br>
-                In July 2025, I joined Matrix One as a Senior AI Engineer, and I have been leading its AI team as Head of AI since March 2026.
-                Matrix One builds compliance software for 500+ life sciences companies (pharma, biotech, medtech, diagnostics),
-                from requirements and risk management to quality management, validation and connected devices.
-                We build AI agents and LLM-powered workflows that help engineers and
-                Quality Assurance & Regulatory Affairs professionals navigate, write and review their regulated documentation
-                (from requirements and risk analyses to compliance with standards) in an environment where every change
-                must stay traceable and audit-ready.
-                Bringing AI to a field where rigor matters as much as innovation is what makes this work so exciting.
-              </p>
+    <main>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <img class="hero-photo" src="img/profile_256.jpg" alt="Guillaume Fradet">
+          <div>
+            <h1>Guillaume Fradet</h1>
+            <p class="hero-role">Head of AI at Matrix One · Paris</p>
           </div>
         </div>
-        <div id="tldr">
-          <h2 class="text-center">TL;DR</h2>
-          <ul>
-            <li>5+ years building AI for healthcare and life sciences, from medical imaging to regulatory compliance</li>
-            <li>Head of AI at Matrix One, leading the team behind AI agents shipped in compliance software used by 500+ life sciences companies</li>
-            <li>Core contributor to globally deployed AI solutions for radiology (from MVP to CE/FDA-certified products)</li>
-            <li>Among the first hires and one of the pioneering AI engineers of a medtech startup (from 3 to 30+ employees during my time)</li>
-            <li>Master's degree in Data Science from École Polytechnique and Engineering degree from ESILV</li>
-          </ul>
+        <p class="hero-tagline">I'm a French AI engineer building AI for healthcare and life sciences.</p>
+        <div class="hero-links">
+          <a class="btn-cv" href="docs/CV_Guillaume_Fradet.pdf" download><i class="fa fa-download" aria-hidden="true"></i> Download CV</a>
+          <a class="icon-link" href="https://www.linkedin.com/in/fradetguillaume/" aria-label="LinkedIn"><i class="fa fa-fw fa-linkedin"></i></a>
+          <a class="icon-link" href="https://github.com/guillaumefrd" aria-label="GitHub"><i class="fa fa-fw fa-github"></i></a>
+          <a class="icon-link" href="https://x.com/guillaumefrd_" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
         </div>
       </div>
     </header>
 
-    <!-- Link Section -->
-    <section id="link-section">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12 text-center">
-              <li class="list-inline-item">
-                <a class="btn-social-color btn-outline-color" href="https://www.linkedin.com/in/fradetguillaume/">
-                  <i class="fa fa-fw fa-linkedin"></i>
-                </a>
-              </li>
-              <li class="list-inline-item">
-                <a class="btn-social-color btn-outline-color" href="https://github.com/guillaumefrd">
-                  <i class="fa fa-fw fa-github"></i>
-                </a>
-              </li>
-              <li class="list-inline-item">
-                <a class="btn-social-color btn-outline-color" href="https://x.com/guillaumefrd_">
-                  <i class="fa-brands fa-x-twitter"></i>
-                </a>
-              </li>
-          </div>
-        </div>
+    <!-- TL;DR -->
+    <section class="section" id="tldr">
+      <div class="wrap">
+        <h2 class="section-title">TL;DR</h2>
+        <ul class="tldr">
+          <li>5+ years building AI for healthcare and life sciences, from medical imaging to regulatory compliance</li>
+          <li>Head of AI at Matrix One, leading the team behind AI agents shipped in compliance software used by 500+ life sciences companies</li>
+          <li>Core contributor to globally deployed AI solutions for radiology (from MVP to CE/FDA-certified products)</li>
+          <li>Among the first hires and one of the pioneering AI engineers of a medtech startup (from 3 to 30+ employees during my time)</li>
+          <li>Master's degree in Data Science from École Polytechnique and Engineering degree from ESILV</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience">
-      <div class="container">
-        <h2 class="text-center">Experience</h2>
-        <hr class="hr-grey">
-        <div class="row">
-          <a href="docs/CV_Guillaume_Fradet.pdf" id="downloadCV" download>
-            <button type="button" class="btn btn-primary">
-              <span class="fa fa-download" aria-hidden="true"></span> CV
-            </button>
-          </a>
-          <div class="col-lg-12">
-            <ul class="timeline">
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/experience/matrix_one.jpeg" alt="matrix-one">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Matrix One</h3>
-                    <h4>Paris</h4>
-                    <h5 data-start="2025-07">July 2025 - Present</h5>
-                  </div>
-                  <p class="company-intro">Compliance software for life sciences (pharma, biotech, medtech, diagnostics), trusted by 500+ companies worldwide.
-                    One platform for the regulated work these teams do every day: requirements &amp; risk management (Matrix Req),
-                    quality management (Matrix Quality), computer system validation (Matrix Validate), electronic instructions
-                    for use (Matrix eIFU) and a compliant cloud for connected medical devices (Matrix Connect).</p>
-                  <ol class="role-group">
-                    <li class="role">
-                      <h4>Head of AI</h4>
-                      <h5 data-start="2026-03">March 2026 - Present</h5>
-                      <div class="timeline-body">
-                        <ul class="text">
-                          <li>Leading a focused AI team of 2 AI engineers while staying hands-on, working closely with the product, development and DevOps teams.</li>
-                          <li>Defining and driving the AI vision and roadmap across the Matrix One product suite, from research to production.</li>
-                          <li>Shipped Matrix Mind (AI assistant) and the Compliance Checker, AI agents and LLM-powered workflows built directly into the solution customers use every day, helping engineers and Quality Assurance &amp; Regulatory Affairs professionals:
-                            <ul class="text">
-                              <li>Answer complex questions across a product's whole documentation.</li>
-                              <li>Draft requirements, risk analyses and reports.</li>
-                              <li>Check compliance, traceability and quality against standards and regulations.</li>
-                            </ul>
-                          </li>
-                          <li>Designing AI for a regulated environment: AI-proposed changes stay explicit, human-reviewed, traceable and audit-ready.</li>
-                        </ul>
-                      </div>
-                    </li>
-                    <li class="role">
-                      <h4>Senior AI Engineer</h4>
-                      <h5 data-start="2025-07" data-end="2026-03">July 2025 - March 2026</h5>
-                    </li>
-                  </ol>
-                </div>
-              </li>
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/experience/azmed.jpeg" alt="azmed">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Deep Learning Researcher</h3>
-                    <h4>AZmed, Paris</h4>
-                    <h5 data-start="2019-11" data-end="2023-11">November 2019 - November 2023</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Development and continuous improvement of 2 certified algorithms to detect abnormalities on X-rays:</li>
-                        <ul class="text">
-                          <li>Trauma algorithm (CE & FDA): detecting fracture, dislocation, and effusion on any body part.</li>
-                          <li>Chest algorithm (CE & FDA): detecting consolidation, pleural effusion, cardiomegaly, pneumothorax, and pulmonary nodules.</li>
-                        </ul>
-                      </li>
-                      <li>Developed the algorithms from MVP to CE/FDA-certified products.</li>
-                      <li>Research focus: Object Detection, Domain Adaptation/Generalization, Semi-supervised learning, Continual Learning.</li>
-                      <li>Company growth: One of the first employees. From 0 to 500+ healthcare centers in production. From 3 to 30+ employees.</li>
-                      <li>MLOps responsibilities: Integration of the models into Rayvolve software (i.e. code of the inference), defining and developing the deployment process, AWS cost optimization.</li>
-                      <li>Code owner, responsible for PR reviews in the AI team.</li>
-                      <li>Cross-department collaboration: Served as the point of contact in the AI team for the Dev and Ops. Involved in product choices, HR processes (recruitment, onboarding, culture), and AI training for Business and CS teams.</li>
-                      <li>Technologies used: Python, PyTorch, AWS, Docker.</li>
-                      <li><a href="https://medium.com/azmed/domain-adaptation-la-cl%C3%A9-du-d%C3%A9ploiement-des-algorithmes-%C3%A0-grande-%C3%A9chelle-12e32a6d9a13">Article (Medium): Domain Adaptation: the key to deploy algorithms on a large scale</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/experience/capgemini.jpeg" alt="capgemini">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Data Scientist (intern)</h3>
-                    <h4>Capgemini Engineering, Vélizy-Villacoublay</h4>
-                    <h5 data-start="2019-04" data-end="2019-09">April - September 2019</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Project Focus: Applied machine learning methods on radiomic data and deep learning techniques on MRI images to classify, detect, and segment benign and malignant tumors (lipomas and liposarcomas).</li>
-                      <li>Clinical Impact: Aimed to reduce unnecessary biopsies by enabling direct diagnosis from MRI images, benefiting patients by avoiding invasive examinations and saving medical structures time and resources.</li>
-                      <li>Research Collaboration: Worked in collaboration with the biomedical imaging research laboratory CREATIS.</li>
-                      <li>Publication: Contributed to a publication in European Radiology Experimental following the internship.</li>
-                        <ul class="text">
-                          <li><a href="https://eurradiolexp.springeropen.com/articles/10.1186/s41747-022-00295-9" target="_blank">Prediction of lipomatous soft tissue malignancy on MRI: comparison between machine learning applied to radiomics and deep learning (Guillaume Fradet, Reina Ayde, Hugo Bottois, et al.)</a></li>
-                          <li><a href="https://drive.google.com/file/d/1hT8qe95BQh2p-SLL49Ze54IXByHDZwLB/view?usp=sharing" target="_blank">Internship report: Radiomics vs. Deep Learning to predict lipomatous soft tissue tumors malignancy on Magnetic Resonance Imaging</a></li>
-                        </ul>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/experience/softbankrobotics.png" alt="softbank-robotics">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Full Stack Developer (intern)</h3>
-                    <h4>SoftBank Robotics Europe, Paris</h4>
-                    <h5 data-start="2018-04" data-end="2018-08">April - August 2018</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Developed a web-app archiving system for NAO and Pepper robot test data.</li>
-                      <li>Application: "A.S.T.R.", a RESTful API-based web application, deployed across SoftBank Robotics.</li>
-                      <li>Open Source: Application and Python library available on the company's GitHub.</li>
-                      <li>Key Responsibilities:</li>
-                        <ul class="text">
-                          <li>Specification elaboration</li>
-                          <li>Technology selection</li>
-                          <li>Web application development (API and website)</li>
-                          <li>Python library development</li>
-                          <li>Managing the sending of large files to the server</li>
-                          <li>User management</li>
-                          <li>Advanced archive search</li>
-                          <li>Deployment management</li>
-                        </ul>
-                      </li>
-                      <li>Technologies used: Node.js, MongoDB, Express, Python, Git, Docker, Ansible</li>
-                      <li>Source code: <a href="https://github.com/aldebaran/astr" target="_blank">the web application</a> and <a href="https://github.com/aldebaran/lib-python-astr" target="_blank">the Python library</a></li>
-                      <li>Article: <a href="https://www.esilv.fr/stage-softbank-robotics-developpeur-full-stack/" target="_blank">Internship at SoftBank Robotics: Guillaume, Engineering Student Class of 2019, Full Stack Developer (ESILV)</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/experience/fishfriender.png" alt="fishfriender">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Developer (intern)</h3>
-                    <h4>Fishfriender, Paris</h4>
-                    <h5 data-start="2017-06" data-end="2017-07">June - July 2017</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Automated the data retrieval and processing from partners.</li>
-                      <li>Inserted the adapted data into the application's database.</li>
-                      <li>Handled data from Excel spreadsheets and web pages using web scraping.</li>
-                      <li>Technologies used: Node.js, JavaScript, SQL, JSON</li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li class="timeline-inverted">
-                <div class="timeline-image">
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2 class="section-title">About</h2>
+        <p>
+          In 2019, I graduated from ESILV Engineering School and obtained a Master 2 degree in Data Science from École Polytechnique.
+          Sensitive to the <i>#AIforGood</i> movement, I sought to apply my skills in the medical field.
+          I then embarked on a research internship where I compared various approaches to classify tumors using
+          MRI images and radiomic data. It was a good experience, but that remained too academic.
+          I wanted to join a project with the ambition to use these technologies to revolutionize current practices.
+        </p>
+        <p>
+          This is how I began my adventure at the young Parisian startup AZmed. Our goal was to assist doctors
+          (radiologists and emergency physicians) in analyzing their ever-increasing volume of medical imaging
+          while staffing levels remained stagnant. I joined a team of 6 people in a global context where no AI
+          had ever been deployed in a medical center. We were the first to do so in France, with the software
+          Rayvolve, which enables fracture detection on radiographs. For 4 years, I contributed to developing,
+          improving, and expanding the scope of analysis of the algorithms. Clinical studies showed a real gain in
+          time and precision when comparing a doctor alone to a doctor assisted by Rayvolve.
+        </p>
+        <p>
+          By the end of 2023, Rayvolve had grown to be used in routine clinical practice across over 500 medical centers
+          in 50 countries - a significant achievement for our small team. After this rewarding journey, I felt it
+          was the right time to pursue a long-held dream of mine: taking several months to travel and gain new perspectives.
+        </p>
+        <p>
+          In July 2025, I joined Matrix One as a Senior AI Engineer, and I have been leading its AI team as Head of AI since March 2026.
+          Matrix One builds compliance software for 500+ life sciences companies (pharma, biotech, medtech, diagnostics),
+          from requirements and risk management to quality management, validation and connected devices.
+          We build AI agents and LLM-powered workflows that help engineers and
+          Quality Assurance &amp; Regulatory Affairs professionals navigate, write and review their regulated documentation
+          (from requirements and risk analyses to compliance with standards) in an environment where every change
+          must stay traceable and audit-ready.
+          Bringing AI to a field where rigor matters as much as innovation is what makes this work so exciting.
+        </p>
       </div>
     </section>
 
-    <!-- Formation Section -->
-    <section id="formation">
-      <div class="container">
-        <h2 class="text-center">Education</h2>
-        <hr class="hr-primary">
-        <div class="row">
-          <div class="col-lg-12">
-            <ul class="timeline">
-              <li>
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/formation/polytechnique.png" alt="polytechnique">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Master 2 - Data Science</h3>
-                    <h4>École Polytechnique, Paris</h4>
-                    <h5>2018 - 2019</h5>
-                  </div>
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2 class="section-title">Experience</h2>
+        <ul class="timeline">
+          <li>
+            <div class="timeline-image">
+              <img src="img/experience/matrix_one.jpeg" alt="matrix-one" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Matrix One</h3>
+                <h4>Paris</h4>
+                <h5 data-start="2025-07">July 2025 - Present</h5>
+              </div>
+              <p class="company-intro">Compliance software for life sciences (pharma, biotech, medtech, diagnostics), trusted by 500+ companies worldwide.
+                One platform for the regulated work these teams do every day: requirements &amp; risk management (Matrix Req),
+                quality management (Matrix Quality), computer system validation (Matrix Validate), electronic instructions
+                for use (Matrix eIFU) and a compliant cloud for connected medical devices (Matrix Connect).</p>
+              <ol class="role-group">
+                <li class="role">
+                  <h4>Head of AI</h4>
+                  <h5 data-start="2026-03">March 2026 - Present</h5>
                   <div class="timeline-body">
                     <ul class="text">
+                      <li>Leading a focused AI team of 2 AI engineers while staying hands-on, working closely with the product, development and DevOps teams.</li>
+                      <li>Defining and driving the AI vision and roadmap across the Matrix One product suite, from research to production.</li>
+                      <li>Shipped Matrix Mind (AI assistant) and the Compliance Checker, AI agents and LLM-powered workflows built directly into the solution customers use every day, helping engineers and Quality Assurance &amp; Regulatory Affairs professionals:
+                        <ul class="text">
+                          <li>Answer complex questions across a product's whole documentation.</li>
+                          <li>Draft requirements, risk analyses and reports.</li>
+                          <li>Check compliance, traceability and quality against standards and regulations.</li>
+                        </ul>
+                      </li>
+                      <li>Designing AI for a regulated environment: AI-proposed changes stay explicit, human-reviewed, traceable and audit-ready.</li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="role">
+                  <h4>Senior AI Engineer</h4>
+                  <h5 data-start="2025-07" data-end="2026-03">July 2025 - March 2026</h5>
+                </li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/experience/azmed.jpeg" alt="azmed" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Deep Learning Researcher</h3>
+                <h4>AZmed, Paris</h4>
+                <h5 data-start="2019-11" data-end="2023-11">November 2019 - November 2023</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Development and continuous improvement of 2 certified algorithms to detect abnormalities on X-rays:</li>
+                    <ul class="text">
+                      <li>Trauma algorithm (CE & FDA): detecting fracture, dislocation, and effusion on any body part.</li>
+                      <li>Chest algorithm (CE & FDA): detecting consolidation, pleural effusion, cardiomegaly, pneumothorax, and pulmonary nodules.</li>
+                    </ul>
+                  </li>
+                  <li>Developed the algorithms from MVP to CE/FDA-certified products.</li>
+                  <li>Research focus: Object Detection, Domain Adaptation/Generalization, Semi-supervised learning, Continual Learning.</li>
+                  <li>Company growth: One of the first employees. From 0 to 500+ healthcare centers in production. From 3 to 30+ employees.</li>
+                  <li>MLOps responsibilities: Integration of the models into Rayvolve software (i.e. code of the inference), defining and developing the deployment process, AWS cost optimization.</li>
+                  <li>Code owner, responsible for PR reviews in the AI team.</li>
+                  <li>Cross-department collaboration: Served as the point of contact in the AI team for the Dev and Ops. Involved in product choices, HR processes (recruitment, onboarding, culture), and AI training for Business and CS teams.</li>
+                  <li>Technologies used: Python, PyTorch, AWS, Docker.</li>
+                  <li><a href="https://medium.com/azmed/domain-adaptation-la-cl%C3%A9-du-d%C3%A9ploiement-des-algorithmes-%C3%A0-grande-%C3%A9chelle-12e32a6d9a13">Article (Medium): Domain Adaptation: the key to deploy algorithms on a large scale</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/experience/capgemini.jpeg" alt="capgemini" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Data Scientist (intern)</h3>
+                <h4>Capgemini Engineering, Vélizy-Villacoublay</h4>
+                <h5 data-start="2019-04" data-end="2019-09">April - September 2019</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Project Focus: Applied machine learning methods on radiomic data and deep learning techniques on MRI images to classify, detect, and segment benign and malignant tumors (lipomas and liposarcomas).</li>
+                  <li>Clinical Impact: Aimed to reduce unnecessary biopsies by enabling direct diagnosis from MRI images, benefiting patients by avoiding invasive examinations and saving medical structures time and resources.</li>
+                  <li>Research Collaboration: Worked in collaboration with the biomedical imaging research laboratory CREATIS.</li>
+                  <li>Publication: Contributed to a publication in European Radiology Experimental following the internship.</li>
+                    <ul class="text">
+                      <li><a href="https://eurradiolexp.springeropen.com/articles/10.1186/s41747-022-00295-9" target="_blank">Prediction of lipomatous soft tissue malignancy on MRI: comparison between machine learning applied to radiomics and deep learning (Guillaume Fradet, Reina Ayde, Hugo Bottois, et al.)</a></li>
+                      <li><a href="https://drive.google.com/file/d/1hT8qe95BQh2p-SLL49Ze54IXByHDZwLB/view?usp=sharing" target="_blank">Internship report: Radiomics vs. Deep Learning to predict lipomatous soft tissue tumors malignancy on Magnetic Resonance Imaging</a></li>
+                    </ul>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/experience/softbankrobotics.png" alt="softbank-robotics" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Full Stack Developer (intern)</h3>
+                <h4>SoftBank Robotics Europe, Paris</h4>
+                <h5 data-start="2018-04" data-end="2018-08">April - August 2018</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Developed a web-app archiving system for NAO and Pepper robot test data.</li>
+                  <li>Application: "A.S.T.R.", a RESTful API-based web application, deployed across SoftBank Robotics.</li>
+                  <li>Open Source: Application and Python library available on the company's GitHub.</li>
+                  <li>Key responsibilities: specification, technology selection, API and website development, Python library, large file uploads, user management, advanced search and deployment.</li>
+                  <li>Technologies used: Node.js, MongoDB, Express, Python, Git, Docker, Ansible</li>
+                  <li>Source code: <a href="https://github.com/aldebaran/astr" target="_blank">the web application</a> and <a href="https://github.com/aldebaran/lib-python-astr" target="_blank">the Python library</a></li>
+                  <li>Article: <a href="https://www.esilv.fr/stage-softbank-robotics-developpeur-full-stack/" target="_blank">Internship at SoftBank Robotics: Guillaume, Engineering Student Class of 2019, Full Stack Developer (ESILV)</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/experience/fishfriender.png" alt="fishfriender" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Developer (intern)</h3>
+                <h4>Fishfriender, Paris</h4>
+                <h5 data-start="2017-06" data-end="2017-07">June - July 2017</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Automated the data retrieval and processing from partners.</li>
+                  <li>Inserted the adapted data into the application's database.</li>
+                  <li>Handled data from Excel spreadsheets and web pages using web scraping.</li>
+                  <li>Technologies used: Node.js, JavaScript, SQL, JSON</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="formation">
+      <div class="wrap">
+        <h2 class="section-title">Education</h2>
+        <ul class="timeline">
+          <li>
+            <div class="timeline-image">
+              <img src="img/formation/polytechnique.png" alt="École Polytechnique" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Master 2 - Data Science</h3>
+                <h4>École Polytechnique, Paris</h4>
+                <h5>2018 - 2019</h5>
+              </div>
+              <div class="timeline-body">
+                <details class="courses">
+                  <summary>Courses (15)</summary>
+                  <ul class="text">
                       <li>Advanced topics in Machine Learning (by Florence d'Alché Buc)</li>
                       <li>Advanced Learning for Text and Graph Data (by Michalis Vazirgiannis)</li>
-                      <li>Deep Learning (by Charles Ollion & Olivier Grisel)</li>
+                      <li>Deep Learning (by Charles Ollion &amp; Olivier Grisel)</li>
                       <li>Reinforcement learning (by Erwan Le Pennec)</li>
-                      <li>Optimization for Data science (by Alexandre Gramfort & Robert Gower)</li>
+                      <li>Optimization for Data science (by Alexandre Gramfort &amp; Robert Gower)</li>
                       <li>Introduction to Graphical Models (by Umut Şimşekli)</li>
                       <li>Big Data Framework (Hadoop, Spark, ES) (by Salim Nahle)</li>
                       <li>Systems for Big Data Analytics (by Yanlei Diao)</li>
                       <li>Visualization and Visual Analytics for Data Science (by Jean Daniel Fekete)</li>
-                      <li>Data Stream Processing (by Raja Chiky & Jérémie Sublime)</li>
-                      <li>Machine Learning, Business case (by Nicolas Eid & Cyril Veron)</li>
-                      <li>Big data & insurance (by Denis Oblin)</li>
+                      <li>Data Stream Processing (by Raja Chiky &amp; Jérémie Sublime)</li>
+                      <li>Machine Learning, Business case (by Nicolas Eid &amp; Cyril Veron)</li>
+                      <li>Big data &amp; insurance (by Denis Oblin)</li>
                       <li>Data infrastructure (NoSQL) (by Nicolas Travers)</li>
                       <li>Mixed Effects Models for the Population Approach (by Marc Lavielle)</li>
-                      <li>Big Data camp (by Alexandre Gramfort & Balazs Kegl)</li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li class="timeline-inverted">
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/formation/esilv.png" alt="esilv">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Master of Engineering</h3>
-                    <h4>ESILV, Paris - La Défense</h4>
-                    <h5>2014 - 2019</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Major: Computer Science, Big Data and connected objects</li>
-                      <li>Activities and associations: Member and Communication Manager of the robotics association DaVinciBot (participated in the French Robotics Cup 2016 and 2017).</li>
-                      <li>Example of the classes followed:</li>
-                        <ul class="text">
-                          <li>Machine Learning and clustering</li>
-                          <li>Mobile application development</li>
-                          <li>Web Application Architectures</li>
-                          <li>Adv topics in NoSql databases</li>
-                          <li>Embedded Systems: architecture & programming</li>
-                          <li>MVC: interfaces and data</li>
-                          <li>Inferential statistics</li>
-                          <li>Numerical analysis</li>
-                          <li>SQL Database</li>
-                          <li>Signal processing</li>
-                        </ul>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li class="timeline-inverted">
-                <div class="timeline-image">
-                  <img class="rounded-circle img-fluid" src="img/formation/latech.jpg" alt="louisiana-tech-university">
-                </div>
-                <div class="timeline-panel">
-                  <div class="timeline-heading">
-                    <h3>Exchange program</h3>
-                    <h4>Louisiana Tech University, USA</h4>
-                    <h5>2017 (Fall semester)</h5>
-                  </div>
-                  <div class="timeline-body">
-                    <ul class="text">
-                      <li>Major: Computer Science</li>
-                      <li>Courses:</li>
-                        <ul class="text">
-                          <li>Adv data structures & algorithms</li>
-                          <li>Software design & engineering</li>
-                          <li>Computer Networks</li>
-                        </ul>
-                      <li>GPA: 4.0 (A)</li>
-                      <li><a href="https://www.esilv.fr/semestre-detudes-aux-etats-unis-guillaume-promo-2019-echange-a-louisiana-tech-university/" target="_blank">Article about my experience</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </li>
-              <li class="timeline-inverted">
-                <div class="timeline-image">
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
+                      <li>Big Data camp (by Alexandre Gramfort &amp; Balazs Kegl)</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/formation/esilv.png" alt="ESILV" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Master of Engineering</h3>
+                <h4>ESILV, Paris - La Défense</h4>
+                <h5>2014 - 2019</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Major: Computer Science, Big Data and connected objects.</li>
+                  <li>Member and Communication Manager of the robotics association DaVinciBot (French Robotics Cup 2016 and 2017).</li>
+                </ul>
+                <details class="courses">
+                  <summary>Example of courses (10)</summary>
+                  <ul class="text">
+                      <li>Machine Learning and clustering</li>
+                      <li>Mobile application development</li>
+                      <li>Web Application Architectures</li>
+                      <li>Adv topics in NoSql databases</li>
+                      <li>Embedded Systems: architecture &amp; programming</li>
+                      <li>MVC: interfaces and data</li>
+                      <li>Inferential statistics</li>
+                      <li>Numerical analysis</li>
+                      <li>SQL Database</li>
+                      <li>Signal processing</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-image">
+              <img src="img/formation/latech.jpg" alt="Louisiana Tech University" loading="lazy">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h3>Exchange program</h3>
+                <h4>Louisiana Tech University, USA</h4>
+                <h5>2017 (Fall semester)</h5>
+              </div>
+              <div class="timeline-body">
+                <ul class="text">
+                  <li>Major: Computer Science. GPA: 4.0 (A).</li>
+                  <li><a href="https://www.esilv.fr/semestre-detudes-aux-etats-unis-guillaume-promo-2019-echange-a-louisiana-tech-university/" target="_blank">Article about my experience</a></li>
+                </ul>
+                <details class="courses">
+                  <summary>Courses (3)</summary>
+                  <ul class="text">
+                      <li>Adv data structures &amp; algorithms</li>
+                      <li>Software design &amp; engineering</li>
+                      <li>Computer Networks</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Portfolio Grid Section -->
-    <section id="portfolio">
-      <div class="container">
-        <h2 class="text-center">Portfolio</h2>
-        <hr class="hr-grey">
-        <br>
-        <!-- Small Talk Generator -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/small-talk-generator.png)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">September 2025</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://www.small-talk-generator.fr/" target="_blank">Website</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Small Talk Generator 🎙️</h1>
-            <h2>Side fun project</h2>
-            <p>Inspired by the French podcast <i>Small Talk</i>, I built this Next.js app to spark random conversations with anyone.</p>
-            <ul>
-              <li>Data: automatic extraction of universal questions from 70+ one-hour episodes.</li>
-              <li>Website: vibe-coded with Cursor.</li>
-            </ul>
-            <p class="read-more">
-              <a href="https://www.small-talk-generator.fr/" target="_blank">Visit</a>
-            </p>
-          </div>
+    <!-- Portfolio -->
+    <section class="section" id="portfolio">
+      <div class="wrap">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="projects">
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/small-talk-generator.png" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">September 2025 · Side project</p>
+              <h3>Small Talk Generator</h3>
+              <p>Inspired by the French podcast <i>Small Talk</i>: a Next.js app to spark random conversations, with universal questions automatically extracted from 70+ one-hour episodes.</p>
+              <div class="project-links"><a href="https://www.small-talk-generator.fr/" target="_blank">Visit</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/ai-agents.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">May 2025 · Blog post</p>
+              <h3>Hugging Face AI Agents Challenge</h3>
+              <p>My journey building an autonomous AI agent for complex, multi-step problems, and the lessons learned: model choice, prompts and tools, debugging and observability.</p>
+              <div class="project-links"><a href="posts/making-ai-think-and-act-my-approach-to-the-hugging-face-ai-agents-challenge/index.html">Read</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/domain_adaptation_article.png" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">June 2020 · Blog post</p>
+              <h3>Domain Adaptation: the key to deploy algorithms on a large scale</h3>
+              <p>Why a detection algorithm that works in one medical center can fail in another, and how to tackle it, based on my experience at AZmed.</p>
+              <div class="project-links"><a href="posts/domain-adaptation-the-key-to-deploy-algorithms-on-a-large-scale/index.html">Read</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/radiomics.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">2019 · Research</p>
+              <h3>Radiomics vs. Deep Learning on MRI</h3>
+              <p>Comparing radiomics and deep learning to predict the malignancy of lipomatous soft tissue tumors directly on MRI.</p>
+              <div class="project-links">
+                <a href="https://eurradiolexp.springeropen.com/articles/10.1186/s41747-022-00295-9" target="_blank">Publication</a>
+                <a href="docs/Radiomics_vs_Deep_Learning_to_predict_lipomatous_soft_tissue_tumors_malignancy_on_MRI_Guillaume_Fradet.pdf">Report</a>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/brain-tumor-mri-dataset.png" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">July 2019 · Open source</p>
+              <h3>MRI brain tumor dataset</h3>
+              <p>Utilities to download (CLI) and load an MRI brain tumor dataset with Python: 2D slices, tumor masks and tumor classes.</p>
+              <div class="project-links"><a href="https://github.com/guillaumefrd/brain-tumor-mri-dataset" target="_blank">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/reinforcement_learning_gym.png" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">February 2019 · School project</p>
+              <h3>Reinforcement Learning: Q-Learning</h3>
+              <p>Q-Learning on OpenAI Gym's MountainCar: teaching a car to swing back and forth to climb the mountain.</p>
+              <div class="project-links"><a href="https://github.com/guillaumefrd/q-learning-mountain-car" target="_blank">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/mars_craters_detection.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">December 2018 · School project</p>
+              <h3>Computer Vision: Mars craters</h3>
+              <p>Object detection and segmentation (Mask R-CNN, RetinaNet) to automatically detect craters on Mars satellite images.</p>
+              <div class="project-links"><a href="https://github.com/guillaumefrd/mars-craters-detection" target="_blank">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/data_viz_challenge.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">2018 · School project</p>
+              <h3>Data viz: VAST Challenge</h3>
+              <p>Spatio-temporal analysis, an interactive map and spectral analysis of bird songs to find out whether a company's actions led birds to migrate.</p>
+              <div class="project-links"><a href="https://github.com/guillaumefrd/vast-challenge-2018-mc1" target="_blank">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/map_nmf.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">December 2018 · School project</p>
+              <h3>MAP estimation on NMF</h3>
+              <p>Maximum a posteriori estimation on non-negative matrix factorization, applied to faces.</p>
+              <div class="project-links"><a href="https://github.com/guillaumefrd/map-estimation-on-NMF" target="_blank">GitHub</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/robot_pepper.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">2018 · Open source, SoftBank Robotics</p>
+              <h3>A.S.T.R. - Archiving System Truly RESTful</h3>
+              <p>An open-source archiving system, usable from a website or from scripts through a Python library, built to store the tests run on NAO and Pepper robots.</p>
+              <div class="project-links">
+                <a href="https://github.com/aldebaran/astr" target="_blank">Web app</a>
+                <a href="https://github.com/aldebaran/lib-python-astr" target="_blank">Python library</a>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <img class="project-thumb" src="img/portfolio/coupe_france_robotique.jpg" alt="" loading="lazy">
+            <div class="project-body">
+              <p class="project-meta">2016 - 2017 · Robotics</p>
+              <h3>French Cup of Robotics</h3>
+              <p>Two editions of the French Robotics Cup with DaVinciBot, the robotics association of the Pôle Universitaire Léonard de Vinci.</p>
+              <div class="project-links"><a href="#portfolioModalCDR" data-toggle="modal">More</a></div>
+            </div>
+          </article>
         </div>
-        <!-- Domain adaption article -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/ai-agents.jpg)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">May 2025</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="posts/making-ai-think-and-act-my-approach-to-the-hugging-face-ai-agents-challenge/index.html">Blog post</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>🤗 AI Agents challenge</h1>
-            <h2>A blog post about my solution</h2>
-            <p>In this post, I share my journey through the Hugging Face AI Agents Challenge, where I built an autonomous AI agent capable of solving complex, multi-step problems. From experimenting with different frameworks and models to optimizing prompts and tools, I explore key lessons learned, like the importance of model choice, debugging strategies, and observability.</p>
-            <p class="read-more">
-              <a href="posts/making-ai-think-and-act-my-approach-to-the-hugging-face-ai-agents-challenge/index.html">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Domain adaption article -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/domain_adaptation_article.png)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">June 2020</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="posts/domain-adaptation-the-key-to-deploy-algorithms-on-a-large-scale/index.html">Blog post</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Domain Adaptation</h1>
-            <h2>The key to deploy algorithms on a large scale</h2>
-            <p>A powerful detection algorithm for one medical center, but unsuitable for another. This is one of the major problems faced by research teams wishing to deploy their models on a large scale. In this article, I introduce this challenge called Domain Adaptation in the context of medical imaging, based on my experience at AZmed.</p>
-            <p class="read-more">
-              <a href="posts/domain-adaptation-the-key-to-deploy-algorithms-on-a-large-scale/index.html">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Radiomics -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/radiomics.jpg)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet, <a href="https://www.linkedin.com/in/reina-ayde-79602b7a/">Reina Ayde</a> </li>
-              <li class="date">Apr-Sept. 2019</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="docs/Radiomics_vs_Deep_Learning_to_predict_lipomatous_soft_tissue_tumors_malignancy_on_MRI_Guillaume_Fradet.pdf">Report</a></li>
-                </ul>
-                <ul>
-                  <li><a href="https://eurradiolexp.springeropen.com/articles/10.1186/s41747-022-00295-9">Publication</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Predict lipomatous soft tissue tumors malignancy on MRI</h1>
-            <h2>Radiomics vs. Deep Learning</h2>
-            <p>
-              Research report comparing two main approaches - Radiomics and Deep Learning - to detect malignant soft tissue tumors directly on magnetic resonance imaging.
-            </p>
-            <p class="read-more">
-              <a href="docs/Radiomics_vs_Deep_Learning_to_predict_lipomatous_soft_tissue_tumors_malignancy_on_MRI_Guillaume_Fradet.pdf">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- brain-tumor-mri-dataset  -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/brain-tumor-mri-dataset.png)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">July 2019</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/brain-tumor-mri-dataset">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>MRI brain tumor dataset</h1>
-            <h2>Data downloading & loading</h2>
-            <p>Utilities to download (CLI) and load an MRI brain tumor dataset with Python, providing 2D slices, tumor masks and tumor classes.</p>
-            <p class="read-more">
-              <a href="https://github.com/guillaumefrd/brain-tumor-mri-dataset">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Mars Craters -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/mars_craters_detection.jpg)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">December 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/mars-craters-detection">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Computer Vision: Mars craters</h1>
-            <h2>Object detection / segmentation</h2>
-          <p>Application of object detection / segmentation (MaskRCNN and RetinaNet) on Mars satellite images. The goal was to detect automatically craters.</p>
-            <p class="read-more">
-              <a href="https://github.com/guillaumefrd/mars-craters-detection">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Reinforcement learning -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/reinforcement_learning_gym.png)"></div>
-            <ul class="details">
-              <li class="author"><a href="https://www.linkedin.com/in/comecothenet/">Côme Cothenet</a>, <a href="https://www.linkedin.com/in/kathrynschutte/">Kathryn Schutte</a>, Guillaume Fradet</li>
-              <li class="date">February 2019</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/q-learning-mountain-car">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Reinforcement Learning</h1>
-            <h2>Q-Learning implementation</h2>
-            <p>Implementation of the reinforcement learning technique Q-Learning. The environment was MountainCar (OpenAI Gym), where the goal is to teach a car to swing from left to right so that it can climb the mountain.</p>
-            <p class="read-more">
-              <a href="https://github.com/guillaumefrd/q-learning-mountain-car">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- VAST Challenge -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/data_viz_challenge.jpg)"></div>
-            <ul class="details">
-              <li class="author"><a href="https://www.linkedin.com/in/nicolas-toussaint/">Nicolas Toussaint</a>, <a href="https://www.linkedin.com/in/sajeevan-p-807867129/">Sajeevan Puvikaran</a>, <a href="https://www.linkedin.com/in/ruth-kueviakoe-668868140/">Ruth Kueviakoe</a>, Guillaume Fradet</li>
-              <li class="date">Oct-Dec. 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/vast-challenge-2018-mc1">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Data viz: VAST Challenge</h1>
-            <h2>Visualization and Machine Learning</h2>
-            <p>Development of various visualizations to respond to the VAST mini-challenge 1 of 2018. The goal was to discover if the actions of a company had led to the migration of birds. Spatio-temporal data analysis led to the development of an interactive map to observe the movements of different species. Spectral analysis of bird songs has also revealed interesting facts.</p>
-            <p class="read-more">
-              <a href="https://github.com/guillaumefrd/vast-challenge-2018-mc1">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- MAP on NMF -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/map_nmf.jpg)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">Dec. 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/map-estimation-on-NMF">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>MAP estimation on NMF</h1>
-            <h2>Graphical models</h2>
-            <p>Maximum a posteriori (MAP) estimation on NMF (non-negative matrix factorization), applied on faces.</p>
-            <p class="read-more">
-              <a href="https://github.com/guillaumefrd/map-estimation-on-NMF">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- A.S.T.R. -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/robot_pepper.jpg)"></div>
-            <ul class="details">
-              <li class="author"><a href="https://www.linkedin.com/in/romaintaprest/">Romain Taprest</a>, Guillaume Fradet</li>
-              <li class="date">April-Sept. 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/aldebaran/astr">web-app</a></li>
-                  <li><a href="https://github.com/aldebaran/lib-python-astr">python-lib</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>A.S.T.R. - Archiving System Truly RESTful</h1>
-            <h2>Development of an Open Source web application - SoftBank Robotics</h2>
-            <p>Development of an Open Source archiving system allowing the storage of any type of data. The users can interact with web-based system through the website or directly from scripts (using the developed Python library). Originally, the application was designed and developed within SoftBank Robotics to store tests performed on NAO and Pepper robots.</p>
-            <p class="read-more">
-              <a href="#">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Coupe de France de Robotique  -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/coupe_france_robotique.jpg)"></div>
-            <ul class="details">
-              <li class="author"><a href="http://davincibot.org/">DaVinciBot</a>, Guillaume Fradet</li>
-              <li class="date">2016-2017</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://www.esilv.fr/coupe-de-france-de-robotique-2017-davinci-bot-top-50/">article</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>French Cup of Robotics</h1>
-            <h2>2016 and 2017 editions</h2>
-            <p>Participation in two editions of the French Robotics Cup with DaVinciBot, association of the Pôle Universitaire Léonard de Vinci.</p>
-            <p class="read-more">
-              <a href="#portfolioModalCDR" data-toggle="modal">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Top chef app -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/top-chef_screenshot.jpg)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">February 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/top-chef-react-scrapping">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>Top Chef</h1>
-            <h2>Scraping & React.js web application</h2>
-            <p>A web application that makes it easy to find all Michelin starred restaurants that currently offer promotions in France.</p>
-            <p class="read-more">
-              <a href="#portfolioModalTopChef" data-toggle="modal">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- MongoDB UI -->
-        <div class="blog-card">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/api_screenshot.jpg)"></div>
-            <ul class="details">
-              <li class="author"><a href="https://www.linkedin.com/in/matthiasexbrayat/">Matthias Exbrayat</a>, Guillaume Fradet</li>
-              <li class="date">March 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/mongodb-interface">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>MongoDB User Interface & API</h1>
-            <h2>NoSQL Databases</h2>
-            <p>Web application to easily explore a MongoDB database, containing the 5000 best-selling movies on Amazon.</p>
-            <p class="read-more">
-              <a href="#portfolioModalAPI" data-toggle="modal">Read More</a>
-            </p>
-          </div>
-        </div>
-        <!-- Android app -->
-        <div class="blog-card alt">
-          <div class="meta">
-            <div class="photo" style="background-image: url(img/portfolio/android_screenshot.png)"></div>
-            <ul class="details">
-              <li class="author">Guillaume Fradet</li>
-              <li class="date">March 2018</li>
-              <li class="tags">
-                <ul>
-                  <li><a href="https://github.com/guillaumefrd/youtube-android-app">GitHub</a></li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="description">
-            <h1>YouTube 0.1</h1>
-            <h2>Development of an Android application</h2>
-            <p>The goal of this project was to develop an Android application similar to Youtube, using their API.</p>
-            <p class="read-more">
-              <a href="#portfolioModalAndroid" data-toggle="modal">Read More</a>
-            </p>
-          </div>
-        </div>
-        <div class="center-button">
-          <button id="show_more_projects" type="button" class="btn btn-outline-primary">Show more</button>
-        </div>
+        <button id="show_more_projects" type="button" class="btn-more">Show more</button>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-      <div class="container">
-        <h2 class="text-center">Skills</h2>
-        <hr class="hr-primary">
-        <div class="row" id="skillsbar">
-          <div class="col-sm-4 portfolio-item">
-            <h3>Programming <i class="fa fa-laptop"></i></h3>
-            <code class="code-snippet">
-              <ul>
-                <li>Python <span style="color: #888888"># Numpy, Pandas, Scikit-Learn, PyTorch, TensorFlow, Keras, Matplotlib</span></li>
-                <li>Web development <span style="color: #888888"># HTML, CSS, JavaScript, jQuery, Node.js, Express.js</span></li>
-                <li>Databases <span style="color: #888888"># SQL (MySQL, PostgreSQL), NoSQL (MongoDB), ElasticStack</span></li>
-                <li>C# / Java</li>
-                <li>R</li>
-              </ul>
-            </code>
-          </div>
-          <div class="col-sm-4 portfolio-item">
-            <h3>Software / Tools <i class="fa fa-wrench fa-5x" width="100px"></i></h3>
-            <code class="code-snippet">
-              <ul>
-                <li>Git</li>
-                <li>Jupyter</li>
-                <li>LaTeX</li>
-                <li>Unix</li>
-                <li>RStudio</li>
-                <li>VS Code</li>
-                <li>Android Studio</li>
-                <li>Adobe Photoshop</li>
-              </ul>
-            </code>
-          </div>
-          <div class="col-sm-4 portfolio-item">
-            <h3>Languages <i class="fa fa-globe"></i> </h3>
-            <code class="code-snippet">
-              <ul>
-                <li>🇫🇷 French <span style="color: #888888"># native</span></li>
-                <li>🇬🇧 English <span style="color: #888888"># fluent</span></li>
-                <li>🇪🇸 Spanish <span style="color: #888888"># basic</span></li>
-              </ul>
-            </code>
-          </div>
-        </div>
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="section-title">Skills</h2>
+        <dl class="skill-groups">
+          <dt>AI &amp; ML</dt>
+          <dd><ul class="tags"><li>LLMs &amp; AI agents</li><li>Deep learning</li><li>Computer vision</li><li>Medical imaging</li><li>Object detection</li><li>Domain adaptation</li><li>MLOps</li></ul></dd>
+          <dt>Engineering</dt>
+          <dd><ul class="tags"><li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>NumPy &amp; Pandas</li><li>SQL</li><li>Docker</li><li>AWS</li><li>Git</li><li>JavaScript &amp; Node.js</li></ul></dd>
+          <dt>Languages</dt>
+          <dd><ul class="tags"><li>French (native)</li><li>English (fluent)</li><li>Spanish (basic)</li></ul></dd>
+        </dl>
       </div>
     </section>
 
-    <!-- Interest Section -->
-    <section id="interest">
-      <div class="container">
-        <h2 class="text-center">Interests</h2>
-        <hr class="hr-grey">
-        <div class="row">
-          <div class="col-md-6">
-            <h3 class="text-center">Traveling 🌍</h3>
+    <!-- Interests -->
+    <section class="section" id="interest">
+      <div class="wrap">
+        <h2 class="section-title">Interests</h2>
+        <div class="interests">
+          <div>
+            <h3>Traveling</h3>
             <p>
               Probably the most cited "interest" in people's resumes, and I'm no exception.
-              It may sound cliché but I really like being out there, discovering new places.<br>
+              It may sound cliché but I really like being out there, discovering new places.
               My type of travel is all about adventure.
+            </p>
+            <p>
               I dedicated 2024 to traveling around the world. Key destinations included South America
-              (from Lima to Ushuaia without flying), French Polynesia, New Zealand, Japan, and Southeast Asia <a class="portfolio-link" href="#travel" data-toggle="modal">(see more here)</a>.<br>
-              Previous adventures include a <a class="portfolio-link" href="#moto" data-toggle="modal">1-month motorcycle tour of France</a> and a <a href="https://youtu.be/rYS1Z765_yI" target="_blank">16-day trek in the Everest region</a>.
+              (from Lima to Ushuaia without flying), French Polynesia, New Zealand, Japan, and Southeast Asia (<a href="#travel" data-toggle="modal">see more here</a>).
+              Previous adventures include a <a href="#moto" data-toggle="modal">1-month motorcycle tour of France</a> and a <a href="https://youtu.be/rYS1Z765_yI" target="_blank">16-day trek in the Everest region</a>.
             </p>
           </div>
-          <div class="col-md-6">
-            <h3 class="text-center">Outdoor sports ⛰️</h3>
-            <p>
-              <ul class="text-center">
-                <li>Climbing 🧗‍♂️</li>
-                <li>Hiking 🥾</li>
-                <li>Running 🏃‍♂️</li>
-                <li>Alpinism (easy stuff) ⛏️</li>
-                <li>Skiing (touring) / Snowboarding 🎿</li>
-                <li>Scuba diving 🤿</li>
-              </ul>
-            </p>
+          <div>
+            <h3>Outdoor sports</h3>
+            <ul class="tags">
+              <li>Climbing</li>
+              <li>Hiking</li>
+              <li>Running</li>
+              <li>Alpinism (easy stuff)</li>
+              <li>Ski touring</li>
+              <li>Snowboarding</li>
+              <li>Scuba diving</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="container">
-        <h2 class="text-center">Contact</h2>
-        <hr class="hr-primary">
-        <div class="row">
-          <div class="col-lg-12 text-center">
-            <li class="list-inline-item">
-              <a class="btn-social-color btn-outline-color" href="https://www.linkedin.com/in/fradetguillaume/">
-                <i class="fa fa-fw fa-linkedin"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a class="btn-social-color btn-outline-color" href="https://github.com/guillaumefrd">
-                <i class="fa fa-fw fa-github"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a class="btn-social-color btn-outline-color" href="https://x.com/guillaumefrd_">
-                <i class="fa-brands fa-x-twitter"></i>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a class="btn-social-color btn-outline-color" href="https://www.youtube.com/@GuillaumeFradet60">
-                <i class="fa fa-fw fa-youtube-play"></i>
-              </a>
-            </li>
-          </div>
-        </div>
-      </div>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="text-center">
-      <div class="footer-below">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-12">
-              <p>
-                Copyright &copy; Guillaume Fradet 2025
-                <br>
-                <a href="https://github.com/guillaumefrd/guillaume-fradet.com">Source code</a>
-              </p>
-            </div>
-          </div>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <p>&copy; <span id="year">2026</span> Guillaume Fradet · <a href="https://github.com/guillaumefrd/guillaume-fradet.com">Source code</a></p>
+        <div class="socials">
+          <a class="icon-link" href="https://www.linkedin.com/in/fradetguillaume/" aria-label="LinkedIn"><i class="fa fa-fw fa-linkedin"></i></a>
+          <a class="icon-link" href="https://github.com/guillaumefrd" aria-label="GitHub"><i class="fa fa-fw fa-github"></i></a>
+          <a class="icon-link" href="https://x.com/guillaumefrd_" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a class="icon-link" href="https://www.youtube.com/@GuillaumeFradet60" aria-label="YouTube"><i class="fa fa-fw fa-youtube-play"></i></a>
         </div>
       </div>
     </footer>
 
-
-    <!-- Scroll to Top Button (Only visible on small and extra-small screen sizes) -->
-    <div class="scroll-top d-lg-none">
-      <a class="btn btn-primary js-scroll-trigger" href="#page-top">
-        <i class="fa fa-chevron-up"></i>
-      </a>
-    </div>
-
-    <!-- Portfolio Modals -->
+    <!-- Modals -->
     <div class="portfolio-modal modal fade" id="portfolioModalCDR" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>French Cup of Robotics</h2>
-                  <hr class="hr-primary">
-                  <iframe width="100%" height="350" src="https://www.youtube.com/embed/74DBdf18XPU" frameborder="0" allowfullscreen></iframe>
-                  <p><br>I participated in two French Cup of Robotics (2016 and 2017) with the association
-                    <a href="http://davincibot.org" target="_blank">DaVinciBot</a> of Leonard de Vinci University.
-                    In 2017, our goal was to finish in the top 50. The mission was a success because we finished 44th out of
-                    196 teams registered!</p>
-                  <ul class="list-inline item-details">
-                    <li>More information
-                      <strong>
-                        <a href="http://davincibot.org/cdr/" target="_blank">on DaVinciBot website</a>
-                      </strong>
-                    </li>
-                    <li>
-                        <a href="https://www.esilv.fr/coupe-de-france-de-robotique-2017-davinci-bot-top-50/" target="_blank">ESILV article</a>
-                    </li>
-                  </ul>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
+          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
+          <div class="modal-body">
+            <h2>French Cup of Robotics</h2>
+            <iframe width="100%" height="350" src="https://www.youtube.com/embed/74DBdf18XPU" allowfullscreen loading="lazy"></iframe>
+            <p><br>I participated in two French Cup of Robotics (2016 and 2017) with the association
+              <a href="http://davincibot.org" target="_blank">DaVinciBot</a> of Leonard de Vinci University.
+              In 2017, our goal was to finish in the top 50. The mission was a success because we finished 44th out of
+              196 teams registered!</p>
+            <ul class="item-details">
+              <li><a href="http://davincibot.org/cdr/" target="_blank">More information on DaVinciBot website</a></li>
+              <li><a href="https://www.esilv.fr/coupe-de-france-de-robotique-2017-davinci-bot-top-50/" target="_blank">ESILV article</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </div>
-    <div class="portfolio-modal modal fade" id="portfolioModalTopChef" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>Top Chef Website</h2>
-                  <hr class="hr-primary">
-                  <img class="img-fluid img-centered" src="img/portfolio/top-chef_screenshot.jpg" alt="screenshot-app">
-                  <p>
-                    The goal of this website is to find all the <strong>Michelin starred restaurants</strong> that offer <strong>deals</strong> (in France).
-                    <br>
-                    <i>"Eat well and cheaper than usually".</i>
-                    <br><br>
-                    To do that, I scraped the Michelin website to get a list of all the starred restaurants in France (using Node.js and cheerio module).
-                    <br>
-                    Then, I searched these restaurants on <i>lafourchette.com</i> using their name and address to make sure it was the right restaurant. Finally, I returned all the restaurants that I found with some deals, and stored the result in a JSON file.
-                    <br><br>
-                    I used React to display the results on my website.
-                    <br>
-                    The user can filter the restaurants by the number of stars.
-                  </p>
-                  <ul class="list-inline item-details">
-                    <li>Date:
-                      <strong>
-                        February 2018
-                      </strong>
-                    </li>
-                    <li>
-                      <strong>
-                        <a href="https://guillaumefrd.github.io/top-chef/top-chef-app/build/" target="_blank">Check the website here</a>
-                      </strong>
-                    </li>
-                    <li>
-                      <strong>
-                        <a href="https://github.com/guillaumefrd/top-chef" target="_blank">GitHub repository</a>
-                      </strong>
-                    </li>
-                  </ul>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModalAndroid" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>Mobile application development (Android)</h2>
-                  <hr class="hr-primary">
-                  <img class="img-fluid img-centered" src="img/portfolio/android_screenshot.png" alt="screenshot-app-android">
-                  <h2>Goal</h2>
-                  <br>
-                  <p>The goal was to create an Android application using the YouTube Data API.</p>
-                  <br>
-                  <h2>Features</h2>
-                  <p>
-                    <ul class="list-inline item-details">
-                      <li>
-                        <strong>Search YouTube videos:</strong> you can make queries with the searchview, a list of videos will be displayed in a RecyclerView using CardView.
-                      </li>
-                      <li>
-                        <strong>Keep history of previous queries:</strong> all the previous queries are saved even if the app is closed. The user is assisted with text completion.
-                      </li>
-                      <li>
-                        <strong>Display the videos:</strong> click on the video to display a more detailed view about it, where you will be able to watch the video thanks to the YouTube Android Player API.
-                      </li>
-                      <li>
-                        <strong>Home button:</strong> click on the home action located in the appbar to display the trending YouTube videos.
-                      </li>
-                    </ul>
-                  </p>
-                  <ul class="list-inline item-details">
-                    <li>Date:
-                      <strong>
-                        March 2018
-                      </strong>
-                    </li>
-                    <li>
-                      <strong>
-                        <a href="https://github.com/guillaumefrd/youtube-android-app" target="_blank">GitHub repository</a>
-                      </strong>
-                    </li>
-                  </ul>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModalEolic" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>Realisation of an urban wind turbine</h2>
-                  <hr class="hr-primary">
-                  <iframe width="100%" height="350" src="https://www.youtube.com/embed/Sk5yjHVh2Mc" frameborder="0" allowfullscreen></iframe>
-                  <p><br>During my first year of engineering, we had to design and build a small urban wind turbine following specifications.
-                    <br>
-                    Main constraints: Height limit of the mast 50cm, built with recycled materials, quiet,
-                    assembly in less than 10 minutes, an output for the measurement. Team of 6 students.
-                    <br>
-                    <a href="https://www.esilv.fr/formations/projets/projet-dimagination-et-dexploration-1/">ESILV article</a>
-                  </p>
-                  <ul class="list-inline item-details">
-                    <li>Date:
-                      <strong>
-                        2014-2015
-                      </strong>
-                    </li>
-                  </ul>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="portfolio-modal modal fade" id="portfolioModalAPI" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>MongoDB Interface - API</h2>
-                  <hr class="hr-primary">
-                  <img class="img-fluid img-centered" src="img/portfolio/api_screenshot.jpg" alt="screenshot-app-api">
-                  <p><br>
-                    Web application to explore easily a MongoDB database, which contains the 5000 top-selling movies on Amazon.<br>
-                    The application is composed of an API and a website. It runs with Node.js, thanks to Express framework.
-                  </p>
-                  <ul class="list-inline item-details">
-                    <li>Date:
-                      <strong>
-                        March 2018
-                      </strong>
-                    </li>
-                    <li>
-                      <strong>
-                        <a href="https://github.com/guillaumefrd/mongodb-interface" target="_blank">GitHub repository</a>
-                      </strong>
-                    </li>
-                  </ul>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- Interest -->
     <div class="portfolio-modal modal fade" id="travel" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <h2>Around the world 2024</h2>
-                  <hr class="hr-primary">
-
-                  <h3>The itinerary</h3>
-                  <img class="img-fluid img-centered" src="img/interest/TDM.png" alt="world-map">
-
-                  <h3>A short edit</h3>
-                  <iframe width="100%" height="350" src="https://www.youtube.com/embed/MdLfFWyFZuU" frameborder="0" allowfullscreen></iframe>
-
-                  <h3>All the places I visited in my life</h3>
-                  <iframe id="maps" src="https://www.google.com/maps/d/u/0/embed?mid=1WXytvJTZK8Pm1eJRj-oz6tW88yg&ll=3.090317164409747%2C57.1709892729757&z=1" width=100% height="480"></iframe>
-                  <br><br>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
+          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
+          <div class="modal-body">
+            <h2>Around the world 2024</h2>
+            <h3>The itinerary</h3>
+            <img class="img-fluid" src="img/interest/TDM.png" alt="world map of the itinerary" loading="lazy">
+            <h3>A short edit</h3>
+            <iframe width="100%" height="350" src="https://www.youtube.com/embed/MdLfFWyFZuU" allowfullscreen loading="lazy"></iframe>
+            <h3>All the places I visited in my life</h3>
+            <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1WXytvJTZK8Pm1eJRj-oz6tW88yg&ll=3.090317164409747%2C57.1709892729757&z=1" width="100%" height="480" loading="lazy"></iframe>
           </div>
         </div>
       </div>
@@ -1189,47 +622,22 @@
     <div class="portfolio-modal modal fade" id="moto" tabindex="-1" role="dialog" aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
-          <div class="close-modal" data-dismiss="modal">
-            <div class="lr">
-              <div class="rl"></div>
-            </div>
-          </div>
-          <div class="container">
-            <div class="row">
-              <div class="col-lg-8 mx-auto">
-                <div class="modal-body">
-                  <p>
-                    In autumn 2019, I rode solo around France for 33 days, traveling 6,200 km of country roads.
-                  </p>
-                  <div class="container">
-                    <iframe id="maps" src="https://www.google.com/maps/d/embed?mid=1a47CuZoGDy1oXQ2Pj1tT1-wiZBTuncKj&ll=46.57140512479116%2C2.018573953972009&z=6" width=100% height="600"></iframe>
-                  </div>
-                  <button class="btn btn-light" type="button" data-dismiss="modal">
-                    <i class="fa fa-times"></i>
-                    Close</button>
-                </div>
-              </div>
-            </div>
+          <div class="close-modal" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></div>
+          <div class="modal-body">
+            <h2>Motorcycle tour of France</h2>
+            <p>In autumn 2019, I rode solo around France for 33 days, traveling 6,200 km of country roads.</p>
+            <iframe src="https://www.google.com/maps/d/embed?mid=1a47CuZoGDy1oXQ2Pj1tT1-wiZBTuncKj&ll=46.57140512479116%2C2.018573953972009&z=6" width="100%" height="600" loading="lazy"></iframe>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- jQuery -->
+    <!-- jQuery & Bootstrap (collapse, scrollspy, modals) -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js" integrity="sha512-0QbL0ph8Tc8g5bLhfVzSqxe9GERORsKhIn1IrpxDAgUsbBGz/V7iSav2zzW325XGd1OMLdL4UiqRJj702IeqnQ==" crossorigin="anonymous"></script>
-
-    <!-- Bootstrap core JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous"></script>
 
-    <!-- Contact Form JavaScript -->
-    <script src="js/jqBootstrapValidation.js"></script>
-
     <!-- Custom scripts -->
-    <script src="js/script.js"></script>
-
-    <!-- Linkedin badge (can produce diplay errors sometimes) -->
-    <!-- <script type="text/javascript" src="https://platform.linkedin.com/badges/js/profile.js" async defer></script> -->
+    <script src="js/home.js"></script>
 
   </body>
 
